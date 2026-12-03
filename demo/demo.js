@@ -105,7 +105,8 @@
     const lic = document.createElement("a");
     lic.href = p.licence_url; lic.rel = "noopener"; lic.textContent = p.licence;
     by.append(lic);
-    $("count").textContent = `${index + 1} of ${PHOTOS.length}`;
+    const pad = (n) => String(n).padStart(2, "0");
+    $("count").textContent = `${pad(index + 1)} / ${pad(PHOTOS.length)}`;
     canvas.setAttribute("aria-label", `${p.title}, in 3D`);
     for (const b of document.querySelectorAll(".strip button")) {
       const on = Number(b.dataset.i) === index;
@@ -159,8 +160,10 @@
     const b = document.createElement("button");
     b.type = "button"; b.dataset.i = i; b.setAttribute("aria-label", p.title);
     const im = document.createElement("img");
-    im.src = p.dir + "/thumb.jpg"; im.alt = ""; im.width = 120; im.height = 90; im.loading = "lazy";
-    b.append(im);
+    im.src = p.dir + "/thumb.jpg"; im.alt = ""; im.width = 116; im.height = 87; im.loading = "lazy";
+    const num = document.createElement("span");
+    num.textContent = String(i + 1).padStart(2, "0");
+    b.append(im, num);
     b.addEventListener("click", () => show(i));
     li.append(b);
     strip.append(li);
@@ -189,6 +192,7 @@
     if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
   });
 
+  $("total").textContent = `${PHOTOS.length} photos`;
   if (!PHOTOS.length) { $("title").textContent = "No photos in this demo."; return; }
   setMode(mode);
   setDepth(0);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d0e11">
+<meta name="theme-color" content="#0c0d0e">
 <title>Stereoscope</title>
 <meta name="description" content="Stereoscope shows 3D photos on a Nintendo 3DS, with no glasses. Try the photos here in your browser.">
 <link rel="stylesheet" href="demo.css">
@@ -12,89 +12,100 @@
 <script src="demo.js" defer></script>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="./" aria-label="Stereoscope">
-    <svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><circle cx="12" cy="11" r="8.5" fill="none" stroke="#ffc440" stroke-width="3"/><circle cx="22" cy="11" r="8.5" fill="none" stroke="#5ac8e6" stroke-width="3"/></svg>
-    <span>Stereoscope</span>
-  </a>
-  <a class="gh" href="https://github.com/sbd1017/stereoscope" rel="noopener">GitHub</a>
-</header>
+<div class="page">
+  <header class="mast">
+    <p class="kicker">Stereoscope</p>
+    <p class="mast-tools"><span id="total"></span><a href="https://github.com/sbd1017/stereoscope" rel="noopener">GitHub ↗</a></p>
+  </header>
 
-<main>
-  <section class="intro">
+  <section class="lede">
     <h1>3D photos on a Nintendo 3DS, with no glasses.</h1>
-    <p>A small server on your network turns 3D photos into what the 3DS screen needs, and a homebrew app
-      finds it and shows them in real 3D. On this page you can see the same photos, lined up the same way,
-      using one of the three views below.</p>
+    <p>A small bridge on your network gets each 3D photo ready for the 3DS, and a homebrew app finds it and
+      shows the photos in real 3D. Below are the same photos, lined up the same way, for a browser.</p>
   </section>
 
-  <section class="viewer" aria-label="Photo viewer">
+  <section class="viewer" aria-labelledby="viewer-h">
+    <div class="sect">
+      <h2 class="kicker" id="viewer-h">Viewer</h2>
+      <p class="mono" id="count"></p>
+    </div>
+
     <div class="stage" id="stage">
       <canvas id="view" role="img" aria-label=""></canvas>
-      <p class="loading" id="loading" hidden>Loading…</p>
+      <p class="loading mono" id="loading" hidden>loading…</p>
     </div>
 
-    <div class="caption">
-      <div>
-        <h2 id="title"></h2>
-        <p class="by" id="by"></p>
+    <div class="under">
+      <div class="caption">
+        <h3 id="title"></h3>
+        <p class="mono" id="by"></p>
       </div>
-      <p class="count" id="count"></p>
-    </div>
-
-    <div class="controls">
-      <div class="modes" role="group" aria-label="How to see the 3D">
-        <button type="button" data-mode="wiggle">Wiggle</button>
-        <button type="button" data-mode="anaglyph">Red–cyan</button>
-        <button type="button" data-mode="cross">Cross-eye</button>
-      </div>
-      <label class="depth">Depth
-        <input type="range" id="depth" min="-24" max="24" step="1" value="0" aria-describedby="depth-hint">
-        <output id="depth-out" for="depth">0</output>
-      </label>
-      <div class="step">
-        <button type="button" id="prev" aria-label="Previous photo">‹</button>
-        <button type="button" id="next" aria-label="Next photo">›</button>
+      <div class="controls">
+        <div class="ctl">
+          <span class="micro">View</span>
+          <div class="modes" role="group" aria-label="How to see the 3D">
+            <button type="button" data-mode="wiggle">Wiggle</button>
+            <button type="button" data-mode="anaglyph">Red–cyan</button>
+            <button type="button" data-mode="cross">Cross-eye</button>
+          </div>
+        </div>
+        <label class="ctl">
+          <span class="micro">Depth</span>
+          <input type="range" id="depth" min="-24" max="24" step="1" value="0" aria-describedby="depth-hint">
+          <output class="mono" id="depth-out" for="depth">0</output>
+        </label>
+        <div class="step">
+          <button type="button" class="ghost-icon" id="prev" aria-label="Previous photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="ghost-icon" id="next" aria-label="Next photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
       </div>
     </div>
     <p class="hint" id="mode-hint"></p>
-    <p class="sr-only" id="depth-hint">Moves the photo nearer or further, like the Circle Pad on the 3DS.</p>
+    <p class="vh" id="depth-hint">Moves the photo nearer or further, like the Circle Pad on the 3DS.</p>
 
     <ol class="strip" id="strip" aria-label="All photos"></ol>
   </section>
 
-  <section class="how">
-    <h2>How it works</h2>
-    <div class="cols">
-      <div>
-        <h3>The bridge</h3>
-        <p>A small Python server on a Raspberry Pi, Mac or PC. It finds 3D photos in a folder, splits each one
-          into its two eyes, lines them up and serves them over your Wi-Fi.</p>
-      </div>
-      <div>
-        <h3>The 3DS app</h3>
-        <p>A homebrew app for every 3DS model, a New 3DS isn't needed. It finds the bridge by itself, shows
-          each photo on the top screen and keeps a filmstrip, a depth slider and the whole library on the
-          touch screen.</p>
-      </div>
-      <div>
-        <h3>The photos</h3>
-        <p>iPhone and Vision Pro spatial photos, MPO files from the 3DS camera and 3D cameras like the
-          Fujifilm W3, and side-by-side images from the web.</p>
-      </div>
+  <section class="how" aria-labelledby="how-h">
+    <div class="sect">
+      <h2 class="kicker" id="how-h">How it works</h2>
     </div>
-    <p class="get"><a class="button" href="https://github.com/sbd1017/stereoscope/releases/latest">Download the 3DS app</a>
+    <ol class="spine">
+      <li class="node">
+        <span class="ring"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg></span>
+        <span class="node-name">Your photos</span>
+        <span class="node-state">In a folder, any mix</span>
+        <span class="node-sub">.heic · .mpo · .jpg</span>
+        <span class="node-sub">spatial · 3D camera · side by side</span>
+      </li>
+      <li class="wire" aria-hidden="true"><span></span></li>
+      <li class="node">
+        <span class="ring"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 8h6M9 12h6M9 16h2"/></svg></span>
+        <span class="node-name">Bridge</span>
+        <span class="node-state">Python, on a Pi, Mac or PC</span>
+        <span class="node-sub">splits · levels · lines up</span>
+        <span class="node-sub">udp + tcp 8340</span>
+      </li>
+      <li class="wire" aria-hidden="true"><span></span></li>
+      <li class="node">
+        <span class="ring"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M5 12h14"/><rect x="8" y="5" width="8" height="4.5"/></svg></span>
+        <span class="node-name">Nintendo 3DS</span>
+        <span class="node-state">Homebrew app, every model</span>
+        <span class="node-sub">400 × 240 per eye</span>
+        <span class="node-sub">finds the bridge itself</span>
+      </li>
+    </ol>
+    <p class="links"><a href="https://github.com/sbd1017/stereoscope/releases/latest">Download the 3DS app</a>
       <a href="https://github.com/sbd1017/stereoscope#readme">Set it up</a></p>
   </section>
-</main>
 
-<footer class="foot">
-  <h2>Photos</h2>
-  <ul class="credits">
+  <footer class="foot">
+    <h2 class="kicker">Photos</h2>
+    <ul class="credits">
 <!-- CREDITS -->
-  </ul>
-  <p>Each photo was split into two eyes, levelled and lined up for this demo. Montserrat font: SIL Open Font
-    License. Stereoscope is MIT licensed.</p>
-</footer>
+    </ul>
+    <p class="fine">Each photo was split into two eyes, levelled and lined up for this demo. Stereoscope is MIT licensed.</p>
+  </footer>
+</div>
 </body>
 </html>

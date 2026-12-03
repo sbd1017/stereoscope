@@ -5,12 +5,13 @@
 
 PHOTO_DIR holds the files named in demo/photos.json. Each is split into its two eyes by the
 bridge's own converter (so the eyes line up exactly as on the 3DS), then saved at twice the
-3DS's size for sharper browser screens. OUT_DIR gets index.html, the CSS/JS, the fonts and
+3DS's size for sharper browser screens. OUT_DIR gets index.html, the CSS/JS and
 photos/<n>/{left,right,thumb}.jpg. Serve it as plain static files.
 """
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import shutil
@@ -32,7 +33,6 @@ def main(photo_dir: Path, out: Path) -> None:
     if out.exists():
         shutil.rmtree(out)
     (out / "photos").mkdir(parents=True)
-    (out / "fonts").mkdir()
     listing = []
     for n, item in enumerate(meta):
         pair = load_pair(photo_dir / item["file"])
@@ -50,15 +50,15 @@ def main(photo_dir: Path, out: Path) -> None:
     (out / "photos.js").write_text("window.STEREO_PHOTOS = " + json.dumps(listing, ensure_ascii=False, indent=1) + ";\n")
     for f in ("index.html", "demo.css", "demo.js"):
         shutil.copy(ROOT / "demo" / f, out / f)
-    for weight in ("Medium", "SemiBold"):  # WOFF2 copies of the app's fonts
-        shutil.copy(ROOT / "demo" / "fonts" / f"Montserrat-{weight}.woff2", out / "fonts")
-    shutil.copy(ROOT / "app" / "assets" / "fonts" / "OFL.txt", out / "fonts")
     credits = "\n".join(
         f'<li><a href="{html.escape(p["source"])}" rel="noopener">{html.escape(p["title"])}</a>: '
         f'{html.escape(p["by"])}, <a href="{html.escape(p["licence_url"])}" rel="noopener">{html.escape(p["licence"])}</a></li>'
         for p in listing)
-    page = (out / "index.html").read_text()
-    (out / "index.html").write_text(page.replace("<!-- CREDITS -->", credits))
+    page = (out / "index.html").read_text().replace("<!-- CREDITS -->", credits)
+    for f in ("demo.css", "demo.js", "photos.js"):  # a new build is never served from an old cache
+        tag = hashlib.sha256((out / f).read_bytes()).hexdigest()[:10]
+        page = page.replace(f'"{f}"', f'"{f}?v={tag}"')
+    (out / "index.html").write_text(page)
 
 
 if __name__ == "__main__":
