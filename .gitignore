@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+app/build/
+app/*.3dsx
+app/*.smdh
+app/*.elf
+.DS_Store

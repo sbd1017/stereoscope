@@ -1,0 +1,46 @@
+# Stereoscope bridge: serves stereo photos to the 3DS app. Installed by deploy/install.sh.
+# Settings (photo folder, extra arguments) live in /etc/default/stereoscope.
+[Unit]
+Description=Stereoscope bridge (3D photos for the 3DS app)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=stereoscope
+Group=stereoscope
+WorkingDirectory=/opt/stereoscope/bridge
+Environment=PHOTOS=/srv/stereoscope/photos
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=-/etc/default/stereoscope
+ExecStart=/opt/stereoscope/.venv/bin/python -m stereoscope_bridge --photos ${PHOTOS} --cache /var/cache/stereoscope $EXTRA_ARGS
+Restart=on-failure
+RestartSec=5
+CacheDirectory=stereoscope
+CacheDirectoryMode=0700
+UMask=0077
+
+# It only reads the photo folder, writes its cache and answers on port 8340.
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target
